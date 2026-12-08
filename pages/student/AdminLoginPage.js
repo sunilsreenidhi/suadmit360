@@ -14,19 +14,18 @@ export class AdminLoginPage {
         expect(this.email).toBeVisible();``
     }
 
-    async enterEmail(value) {
-        await this.email.fill(value);
-    }
-
-    async enterPassword(value) {
-        await this.password.fill(value);
-    }
-
     async clickLogin() {
         await this.loginButton.click();
     }
 
     async clickRememberMe() {
         await this.rememberMeCheckbox.click();
+    }
+
+    async adminLogin(email, password) {
+        await this.navigateToLogin();
+        await this.email.fill(email);
+        await this.password.fill(password);
+        await this.clickLogin();
     }
 }
