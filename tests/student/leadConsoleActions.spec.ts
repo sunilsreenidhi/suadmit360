@@ -1,23 +1,50 @@
-import { test, expect } from '@playwright/test';
+import { test, expect,request } from '@playwright/test';
 import { LeadConsolePage } from '../../pages/student/LeadConsolePage';
 import {AdminLoginPage} from '../../pages/student/AdminLoginPage';
 import {AdminSidebarPage} from '../../pages/student/AdminSidebarPage';
+let webContext: any;
+// const loginPayLoad = {
+//   email: 'admin@yopmail.com',
+//   password: 'Sree@12345',
+// };
 
 test.describe('Lead Console Functional Suite', () => {
   let leadConsole: LeadConsolePage;
     let adminLogin: AdminLoginPage;
     let adminSidebar: AdminSidebarPage;
       const targetLead = 'ENQ/SU/2026/000250';
+      let token :string;
 
+     test.beforeAll(async ({ browser }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await adminLogin.adminLogin('admin@yopmail.com', 'Sree@12345');
+       await page.waitForLoadState('networkidle');
+    await context.storageState({ path: 'state.json' });
+    webContext = await browser.newContext({ storageState: 'state.json' });
+
+    // const loginResponse= await apiContext.post('https://suadm-stg.suh.edu.in/api/auth/login',
+    //     {
+    //         data: loginPayLoad
+    //     })
+    //     expect(loginResponse.ok()).toBeTruthy();
+    //     const loginResponseJson = await loginResponse.json();
+    //     token = loginResponseJson.data.token;
+    //     expect(token).toBeTruthy();
+
+       });
 
   test.beforeEach(async ({ page }) => {
     adminLogin = new AdminLoginPage(page);
     leadConsole = new LeadConsolePage(page);
     adminSidebar = new AdminSidebarPage(page);
-    await adminLogin.adminLogin('admin@yopmail.com', 'Sree@12345');
+    const pages = await webContext.newPage();
+
+    await page.goto('https://suadm-stg.suh.edu.in');
     await adminSidebar.goToLeadConsole();
+
   });
-  
+
   test('Edit Lead: open modal, update fields, and submit', async () => {
     await leadConsole.clickRowMenuAction(targetLead, 'Edit Lead');
     await expect(leadConsole.editLeadModal).toBeVisible();
@@ -49,7 +76,6 @@ test.describe('Lead Console Functional Suite', () => {
       },
       false
     );
-
     await leadConsole.closeEditLeadModal();
     await expect(leadConsole.editLeadModal).toBeHidden();
   });
