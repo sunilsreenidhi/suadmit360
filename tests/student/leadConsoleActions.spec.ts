@@ -1,48 +1,49 @@
-import { test, expect,request } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import { LeadConsolePage } from '../../pages/student/LeadConsolePage';
-import {AdminLoginPage} from '../../pages/student/AdminLoginPage';
-import {AdminSidebarPage} from '../../pages/student/AdminSidebarPage';
+import { AdminLoginPage } from '../../pages/student/AdminLoginPage';
+import { AdminSidebarPage } from '../../pages/student/AdminSidebarPage';
+
 let webContext: any;
-// const loginPayLoad = {
-//   email: 'admin@yopmail.com',
-//   password: 'Sree@12345',
-// };
 
 test.describe('Lead Console Functional Suite', () => {
+  let page: Page;
   let leadConsole: LeadConsolePage;
-    let adminLogin: AdminLoginPage;
-    let adminSidebar: AdminSidebarPage;
-      const targetLead = 'ENQ/SU/2026/000250';
-      let token :string;
+  let adminSidebar: AdminSidebarPage;
+  const targetLead = 'ENQ/SU/2026/000250';
 
-     test.beforeAll(async ({ browser }) => {
-    const context = await browser.newContext();
-    const page = await context.newPage();
-    await adminLogin.adminLogin('admin@yopmail.com', 'Sree@12345');
-       await page.waitForLoadState('networkidle');
-    await context.storageState({ path: 'state.json' });
-    webContext = await browser.newContext({ storageState: 'state.json' });
+  test.beforeAll(async ({ browser }) => {
+  const context = await browser.newContext();
+  const loginPage = await context.newPage();
 
-    // const loginResponse= await apiContext.post('https://suadm-stg.suh.edu.in/api/auth/login',
-    //     {
-    //         data: loginPayLoad
-    //     })
-    //     expect(loginResponse.ok()).toBeTruthy();
-    //     const loginResponseJson = await loginResponse.json();
-    //     token = loginResponseJson.data.token;
-    //     expect(token).toBeTruthy();
+  const adminLogin = new AdminLoginPage(loginPage);
+  await loginPage.goto('https://suadm-stg.suh.edu.in');
+  await adminLogin.adminLogin('admin@yopmail.com', 'Sree@12345');
 
-       });
+  // Confirm we actually reached the authenticated app before saving state
+  await expect(loginPage).not.toHaveURL(/login/i);
+  await loginPage.waitForLoadState('networkidle');
 
-  test.beforeEach(async ({ page }) => {
-    adminLogin = new AdminLoginPage(page);
+  await context.storageState({ path: 'state.json' });
+  await context.close();
+
+  webContext = await browser.newContext({ storageState: 'state.json' });
+  });
+
+  test.beforeEach(async () => {
+    page = await webContext.newPage();
     leadConsole = new LeadConsolePage(page);
     adminSidebar = new AdminSidebarPage(page);
-    const pages = await webContext.newPage();
 
     await page.goto('https://suadm-stg.suh.edu.in');
     await adminSidebar.goToLeadConsole();
+  });
 
+  test.afterEach(async () => {
+    await page?.close();
+  });
+
+  test.afterAll(async () => {
+    await webContext?.close();
   });
 
   test('Edit Lead: open modal, update fields, and submit', async () => {

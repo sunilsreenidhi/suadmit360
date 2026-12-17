@@ -1,0 +1,29 @@
+{
+  "cookies": [
+    {
+      "name": "Authorization",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTAxNDg2LCJleHAiOjE3OTc1MzAyODZ9.XTpcMUYDJqdrtnwoTkHCGp7efu3ZBQv6lRzwGvdBObY",
+      "domain": "suadm-stg.suh.edu.in",
+      "path": "/api/auth",
+      "expires": 1797530286.48313,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://suadm-stg.suh.edu.in",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTAxNDg2LCJleHAiOjE3OTc1MzAyODZ9.XTpcMUYDJqdrtnwoTkHCGp7efu3ZBQv6lRzwGvdBObY"
+        },
+        {
+          "name": "user",
+          "value": "{\"id\":1,\"email\":\"admin@yopmail.com\",\"password\":\"$2b$10$eP8iwsSVGe98cNeoYF7Lt..a6L0xBQx/6QlljRR9hho01TkwKwxHK\",\"role\":\"superadmin\",\"permissions\":[\"read\"],\"active\":1,\"firstName\":\"Admin\",\"lastName\":\"SU\",\"phone\":\"9177446112\",\"employeeId\":\"234333\",\"department\":\"Admissions\",\"specialization\":null,\"experience\":0,\"qualifications\":[],\"languages\":null,\"maxWorkload\":50,\"currentWorkload\":0,\"performanceRating\":\"0.00\",\"notes\":\"ok\",\"createdAt\":\"2025-10-22T08:22:28.000Z\",\"updatedAt\":\"2026-09-25T03:59:25.000Z\"}"
+        }
+      ]
+    }
+  ]
+}
