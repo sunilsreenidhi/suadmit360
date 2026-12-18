@@ -50,6 +50,7 @@ export class LeadConsolePage {
   readonly breadcrumbNav: Locator;
   readonly dashboardBreadcrumbLink: Locator;
   readonly leadsBreadcrumbLink: Locator;
+  readonly leadConsoleBreadcrumbLink: Locator;
   readonly academicYearBadge: Locator;
 
   // Filters
@@ -80,6 +81,7 @@ export class LeadConsolePage {
     this.breadcrumbNav = page.getByRole('navigation', { name: 'Breadcrumb' });
     this.dashboardBreadcrumbLink = this.breadcrumbNav.getByText('Dashboard');
     this.leadsBreadcrumbLink = this.breadcrumbNav.getByRole('link', { name: 'Leads' });
+    this.leadConsoleBreadcrumbLink = this.breadcrumbNav.getByRole('link', { name: 'Lead Console' });
     this.academicYearBadge = page.locator('nav div', { hasText: 'Academic Year :' });
 
     // Filters (Targeting by default disabled/first option text since <select> lacks name/id)

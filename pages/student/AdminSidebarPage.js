@@ -2,7 +2,7 @@
 export class AdminSidebarPage {
   constructor(page) {
     this.page = page;
-    this.sidebar = page.locator('.menu-container');
+  this.sidebar = page.locator('.menu-container:visible');
 
     // Direct navigation items (<a> tags)
     this.dashboardLink = this.getMenuItem('Dashboard');
@@ -35,8 +35,8 @@ export class AdminSidebarPage {
    * and waits until the menu labels become visible.
    */
   async expandSidebar() {
+        await this.sidebar.waitFor({ state: 'visible' });
     await this.sidebar.hover();
-    // Wait for the expand animation to reveal labels before interacting
     await this.sidebar.locator('.menu-label').first().waitFor({ state: 'visible' });
   }
 

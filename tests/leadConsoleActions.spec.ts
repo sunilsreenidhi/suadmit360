@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
-import { LeadConsolePage } from '../../pages/student/LeadConsolePage';
-import { AdminLoginPage } from '../../pages/student/AdminLoginPage';
-import { AdminSidebarPage } from '../../pages/student/AdminSidebarPage';
+import { LeadConsolePage } from '../pages/student/LeadConsolePage';
+import { AdminLoginPage } from '../pages/student/AdminLoginPage';
+import { AdminSidebarPage } from '../pages/student/AdminSidebarPage';
 
 let webContext: any;
 

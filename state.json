@@ -2,10 +2,10 @@
   "cookies": [
     {
       "name": "Authorization",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTAxNDg2LCJleHAiOjE3OTc1MzAyODZ9.XTpcMUYDJqdrtnwoTkHCGp7efu3ZBQv6lRzwGvdBObY",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTA5MDE1LCJleHAiOjE3OTc1Mzc4MTV9.g8ku7bkOZez24sCPrP6zWOfQXmwSKgdFk4RTe4MIBYk",
       "domain": "suadm-stg.suh.edu.in",
       "path": "/api/auth",
-      "expires": 1797530286.48313,
+      "expires": 1797537815.97607,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
@@ -17,7 +17,7 @@
       "localStorage": [
         {
           "name": "token",
-          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTAxNDg2LCJleHAiOjE3OTc1MzAyODZ9.XTpcMUYDJqdrtnwoTkHCGp7efu3ZBQv6lRzwGvdBObY"
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3NTA5MDE1LCJleHAiOjE3OTc1Mzc4MTV9.g8ku7bkOZez24sCPrP6zWOfQXmwSKgdFk4RTe4MIBYk"
         },
         {
           "name": "user",

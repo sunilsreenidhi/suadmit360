@@ -5,7 +5,7 @@ import { AdminLoginPage } from '../../../pages/student/AdminLoginPage.js';
 import { AdminSidebarPage } from '../../../pages/student/AdminSidebarPage.js';
 import { RawLeadsPage } from '../../../pages/student/RawLeadsPage.js';
 
-test.only('Verify  Student Registration is Successful with Mandatory Fields', async ({ page }) => {
+test('Verify  Student Registration is Successful with Mandatory Fields',{tag: ['@Smoke']}, async ({ page }) => {
 
     const registrationPage = new StudentRegistrationPage(page);
     const studentData= getValidStudentData();
@@ -17,7 +17,7 @@ test.only('Verify  Student Registration is Successful with Mandatory Fields', as
      
 });
 
-test('Verify Course and Specialization Dependent Dropdowns updates with matching courses', async ({ page }) => {
+test('Verify Course and Specialization Dependent Dropdowns updates with matching courses',{tag: ['@Smoke']}, async ({ page }) => {
 
     const registrationPage = new StudentRegistrationPage(page);
     await registrationPage.navigateToRegistration();

@@ -12,16 +12,16 @@ test.describe('Student Login Positive Test Cases', () => {
 
   });
 
-  test('TC_LOG_01 Verify Student Login with Valid Email and Password', async ({page}) => {
+  test('TC_LOG_01 Verify Student Login with Valid Email and Password',{tag: ['@Smoke']}, async ({page}) => {
     {
-        await studentLogin.switchToLoginTab();
+       // await studentLogin.switchToLoginTab();
         await studentLogin.login(process.env.STUDENT_EMAIL,process.env.STUDENT_PASSWORD);
         await expect(page).toHaveURL(/.*dashboard/);
         await expect(studentLogin.profileMenuBtn).toBeVisible();
     }
 })
 
-    test('TC_LOG_02 Verify Student Login with Valid Phone and Password', async ({page}) => {
+    test('TC_LOG_02 Verify Student Login with Valid Phone and Password',{tag: ['@Smoke']}, async ({page}) => {
     {
         await studentLogin.login(process.env.STUDENT_PHONE,process.env.STUDENT_PASSWORD);
         await expect(page).toHaveURL(/.*dashboard/);
@@ -29,7 +29,7 @@ test.describe('Student Login Positive Test Cases', () => {
     }
 })
 
-    test('TC_LOG_03 verify Login & Remember Me checked retains Email/Phone after logout', async ({ page }) => {
+    test('TC_LOG_03 verify Login & Remember Me checked retains Email/Phone after logout',{tag: ['@Smoke']}, async ({ page }) => {
         {
         const credential = process.env.STUDENT_EMAIL || process.env.STUDENT_PHONE;
         await studentLogin.loginWithRememberMe(credential,process.env.STUDENT_PASSWORD);
@@ -48,7 +48,7 @@ test('TC_LOG_04: Remember Me unchecked clears Email/Phone after logout', async (
     await expect(studentLogin.emailOrPhoneInput).toHaveValue('');
   });
 
-  test('TC_LOG_05: Login button enables only after valid Email/Phone and Password are entered', async () => {
+  test('TC_LOG_05: Login button enables only after valid Email/Phone and Password are entered',{tag: ['@Smoke']}, async () => {
     await expect(studentLogin.loginSubmitBtn).toBeDisabled();
 
     await studentLogin.emailOrPhoneInput.fill(process.env.STUDENT_EMAIL);
